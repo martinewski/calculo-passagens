@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dias Úteis">
+<meta name="theme-color" content="#1a1a2e">
+<title>Dias Úteis</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f4f4f8;--card:#fff;--text:#1a1a2e;--text2:#6a6a7a;--text3:#9a9aaa;
+  --border:#e8e8ee;--day-bg:#f8f9fa;--weekend:#d5d5e0;--weekend-text:#6a6a7a;
+  --national:#e63946;--state:#f4a261;--municipal:#2a9d8f;--custom:#7b2cbf;
+  --badge-bg:linear-gradient(135deg,#1a1a2e 0%,#2d2d44 100%);
+  --shadow:0 2px 12px rgba(0,0,0,.06);--shadow-lg:0 4px 20px rgba(26,26,46,.2);
+  --input-bg:#fafafa;--pill-bg:#f0f0f5;--removed-bg:#fff5f5;--out-range:#eee;
+  --accent:#2a9d8f;--danger:#e63946;
+  --safe-top:env(safe-area-inset-top,0px);--safe-bottom:env(safe-area-inset-bottom,0px)
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#0f0f1a;--card:#1a1a2e;--text:#e8e8f0;--text2:#9a9ab0;--text3:#6a6a80;
+  --border:#2a2a40;--day-bg:#22223a;--weekend:#2a2a40;--weekend-text:#7a7a90;
+  --input-bg:#16162a;--pill-bg:#22223a;--removed-bg:#2a1a1a;--out-range:#18182a;
+  --shadow:0 2px 12px rgba(0,0,0,.3);--shadow-lg:0 4px 20px rgba(0,0,0,.4);
+  --badge-bg:linear-gradient(135deg,#e63946 0%,#c62828 100%)
+}}
+html{background:var(--bg)}
+body{font-family:'DM Sans',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;padding-top:var(--safe-top);padding-bottom:var(--safe-bottom)}
+.container{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.header{text-align:center;margin-bottom:24px}
+.header h1{font-size:28px;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,var(--national),#ff6b6b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.header p{font-size:13px;color:var(--text2);margin-top:2px}
+.controls{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.control-row{display:flex;gap:12px;flex-wrap:wrap}
+.field{flex:1 1 180px;display:flex;flex-direction:column;gap:5px}
+.field.narrow{flex:0 1 130px}
+.field label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text2)}
+.field select,.field input[type="date"],.field input[type="text"],.field input[type="number"]{
+  padding:10px 12px;border-radius:10px;border:2px solid var(--border);font-size:14px;font-weight:600;
+  color:var(--text);background:var(--input-bg);outline:none;font-family:inherit;
+  -webkit-appearance:none;appearance:none;width:100%
+}
+.field select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236a6a7a' stroke-width='3'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+input[type=number]{-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
+.result-badge{text-align:center;background:var(--badge-bg);color:#fff;border-radius:16px;padding:24px 16px;margin-bottom:16px;box-shadow:var(--shadow-lg)}
+.result-number{font-size:56px;font-weight:900;line-height:1;letter-spacing:-.04em}
+.result-label{font-size:15px;font-weight:600;margin-top:2px;opacity:.85}
+.result-meta{font-size:11px;margin-top:6px;opacity:.55}
+.month-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;justify-content:center}
+.month-pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:12px;cursor:pointer;transition:transform .1s}
+.month-pill:active{transform:scale(.95)}
+.month-pill-name{font-weight:600;color:var(--text2)}
+.month-pill-count{font-weight:800;color:var(--text);background:var(--pill-bg);border-radius:5px;padding:1px 7px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:4px;font-size:11px}
+.legend-item{display:flex;align-items:center;gap:4px;color:var(--text2)}
+.legend-dot{width:10px;height:10px;border-radius:3px;display:inline-block;flex-shrink:0}
+.legend-hint{text-align:center;font-size:10px;color:var(--text3);margin-bottom:16px;font-style:italic}
+.calendar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.month-card{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
+.month-title{font-weight:800;font-size:14px;margin-bottom:8px;color:var(--text);cursor:pointer;display:inline-block;padding:2px 8px;border-radius:6px;transition:background .15s}
+.month-title:hover{background:var(--pill-bg)}
+.month-title:active{transform:scale(.97)}
+.weekday-row,.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.weekday-row{margin-bottom:3px}
+.weekday-label{text-align:center;font-size:9px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;padding:3px 0}
+.day{text-align:center;border-radius:8px;padding:7px 0;font-size:13px;font-weight:700;user-select:none;min-height:34px;display:flex;align-items:center;justify-content:center;transition:transform .1s;position:relative;border:2px solid transparent}
+.day.clickable{cursor:pointer}.day.clickable:active{transform:scale(.9)}
+.day.business{background:var(--day-bg);color:var(--text)}
+.day.weekend{background:var(--weekend);color:var(--weekend-text)}
+.day.national{background:var(--national);color:#fff}
+.day.state{background:var(--state);color:#1a1a2e}
+.day.municipal{background:var(--municipal);color:#fff}
+.day.custom{background:var(--custom);color:#fff}
+.day.removed{background:var(--removed-bg);color:#ccc;border:2px dashed var(--national);text-decoration:line-through}
+.day.out-range{background:var(--out-range);color:var(--text3);opacity:.4}
+.day-empty{min-height:34px}
+.emp-section{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
+.section-title{font-size:16px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.emp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.emp-table{width:100%;border-collapse:collapse;min-width:500px}
+.emp-table th{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);text-align:left;padding:6px 8px;border-bottom:2px solid var(--border)}
+.emp-table th.r,.emp-table td.r{text-align:right}
+.emp-table td{padding:8px;vertical-align:middle;border-bottom:1px solid var(--border)}
+.emp-table tr:last-child td{border-bottom:none}
+.emp-table input[type="text"],.emp-table input[type="number"]{padding:8px 10px;border-radius:8px;border:2px solid var(--border);font-size:13px;font-weight:600;color:var(--text);background:var(--input-bg);outline:none;font-family:inherit;width:100%}
+.emp-val{font-size:15px;font-weight:800;color:var(--accent);white-space:nowrap}
+.emp-det{font-size:10px;color:var(--text3);margin-top:2px}
+.btn-i{width:34px;height:34px;border-radius:8px;border:none;font-size:18px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .1s;flex-shrink:0}
+.btn-i:active{transform:scale(.9)}
+.btn-add{background:var(--accent);color:#fff}
+.btn-rem{background:var(--danger);color:#fff;font-size:14px}
+.emp-total{margin-top:12px;display:flex;justify-content:flex-end;align-items:baseline;gap:8px}
+.emp-total-l{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.06em}
+.emp-total-v{font-size:22px;font-weight:900;color:var(--accent)}
+@media(max-width:600px){
+  .header h1{font-size:24px}.result-number{font-size:48px}
+  .control-row{flex-direction:column;gap:10px}.field,.field.narrow{flex:1 1 100%}
+  .calendar-grid{grid-template-columns:1fr}.day{font-size:12px;padding:6px 0;min-height:32px}
+}
+</style>
+</head>
+<body>
+<div class="container" id="app"></div>
+<script>
+const CITIES=[{id:"porto-alegre",name:"Porto Alegre",uf:"RS"},{id:"aracaju",name:"Aracaju",uf:"SE"},{id:"belem",name:"Belém",uf:"PA"},{id:"belo-horizonte",name:"Belo Horizonte",uf:"MG"},{id:"boa-vista",name:"Boa Vista",uf:"RR"},{id:"brasilia",name:"Brasília",uf:"DF"},{id:"campo-grande",name:"Campo Grande",uf:"MS"},{id:"cuiaba",name:"Cuiabá",uf:"MT"},{id:"curitiba",name:"Curitiba",uf:"PR"},{id:"florianopolis",name:"Florianópolis",uf:"SC"},{id:"fortaleza",name:"Fortaleza",uf:"CE"},{id:"goiania",name:"Goiânia",uf:"GO"},{id:"joao-pessoa",name:"João Pessoa",uf:"PB"},{id:"macapa",name:"Macapá",uf:"AP"},{id:"maceio",name:"Maceió",uf:"AL"},{id:"manaus",name:"Manaus",uf:"AM"},{id:"natal",name:"Natal",uf:"RN"},{id:"palmas",name:"Palmas",uf:"TO"},{id:"recife",name:"Recife",uf:"PE"},{id:"rio-branco",name:"Rio Branco",uf:"AC"},{id:"rio-de-janeiro",name:"Rio de Janeiro",uf:"RJ"},{id:"salvador",name:"Salvador",uf:"BA"},{id:"sao-luis",name:"São Luís",uf:"MA"},{id:"sao-paulo",name:"São Paulo",uf:"SP"},{id:"teresina",name:"Teresina",uf:"PI"},{id:"vitoria",name:"Vitória",uf:"ES"}];
+const SH={AC:[["01-23","Dia do Evangélico"],["06-15","Aniv. do Acre"],["09-05","Dia da Amazônia"]],AL:[["06-24","São João"],["09-16","Emancipação AL"]],AM:[["09-05","Elevação AM"]],AP:[["03-19","São José"],["10-05","Criação AP"]],BA:[["07-02","Independência BA"]],CE:[["03-25","Abolição CE"]],DF:[["04-21","Fundação Brasília"]],ES:[],GO:[["10-24","Pedra Fundamental Goiânia"]],MA:[["07-28","Adesão MA"]],MG:[["04-21","Data Magna MG"]],MS:[["10-11","Criação MS"]],MT:[],PA:[["08-15","Adesão Grão-Pará"]],PB:[["08-05","Fundação PB"]],PE:[],PI:[["10-19","Dia do PI"]],PR:[["12-19","Emancipação PR"]],RJ:[["04-23","São Jorge"]],RN:[["10-03","Mártires Cunhaú"]],RO:[["01-04","Criação RO"]],RR:[["10-05","Criação RR"]],RS:[["09-20","Revolução Farroupilha"]],SC:[],SE:[["07-08","Emancipação SE"]],SP:[["07-09","Rev. Constitucionalista"]],TO:[["10-05","Criação TO"]]};
+const MH={"porto-alegre":[["02-02","N.Sra. dos Navegantes"],["10-10","Semana de POA"]],"aracaju":[["03-17","Aniv. Aracaju"]],"belem":[["01-12","Aniv. Belém"],["10-11","Círio de Nazaré"]],"belo-horizonte":[["12-08","N.Sra. Conceição"],["12-12","Aniv. BH"]],"boa-vista":[["06-09","Aniv. Boa Vista"]],"brasilia":[["04-21","Aniv. Brasília"]],"campo-grande":[["08-26","Aniv. Campo Grande"]],"cuiaba":[["04-08","Aniv. Cuiabá"]],"curitiba":[["03-29","Aniv. Curitiba"]],"florianopolis":[["03-23","Aniv. Florianópolis"]],"fortaleza":[["04-13","Aniv. Fortaleza"]],"goiania":[["10-24","Aniv. Goiânia"]],"joao-pessoa":[["08-05","Aniv. João Pessoa"]],"macapa":[["02-04","Aniv. Macapá"]],"maceio":[["12-05","Aniv. Maceió"]],"manaus":[["10-24","Aniv. Manaus"]],"natal":[["12-25","Aniv. Natal"]],"palmas":[["05-20","Aniv. Palmas"]],"recife":[["03-12","Aniv. Recife"]],"rio-branco":[["12-28","Aniv. Rio Branco"]],"rio-de-janeiro":[["01-20","São Sebastião"],["03-01","Aniv. Rio"]],"salvador":[["03-29","Aniv. Salvador"]],"sao-luis":[["09-08","Aniv. São Luís"]],"sao-paulo":[["01-25","Aniv. São Paulo"]],"teresina":[["08-16","Aniv. Teresina"]],"vitoria":[["09-08","Aniv. Vitória"]]};
+const MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const WD=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
+function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dim(y,m){return new Date(y,m+1,0).getDate()}
+function fBR(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function fM(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+
+function getH(cid,yr){
+  var c=CITIES.find(function(x){return x.id===cid});if(!c)return{};var h={},e=easter(yr);
+  [["01-01","Confraternização Universal"],["04-21","Tiradentes"],["05-01","Dia do Trabalho"],["09-07","Independência"],["10-12","N.Sra. Aparecida"],["11-02","Finados"],["11-15","Proclamação da República"],["11-20","Consciência Negra"],["12-25","Natal"]].forEach(function(x){h[yr+'-'+x[0]]={name:x[1],type:"national"}});
+  [[-47,"Carnaval (2ª)"],[-46,"Carnaval (3ª)"],[-2,"Sexta-Feira Santa"],[60,"Corpus Christi"]].forEach(function(x){h[dk(addD(e,x[0]))]={name:x[1],type:"national"}});
+  (SH[c.uf]||[]).forEach(function(x){var k=yr+'-'+x[0];if(!h[k])h[k]={name:x[1],type:"state"}});
+  (MH[cid]||[]).forEach(function(x){var k=yr+'-'+x[0];if(!h[k])h[k]={name:x[1],type:"municipal"}});
+  return h
+}
+
+function load(){try{var d=JSON.parse(localStorage.getItem('du-data')||'{}');return{employees:d.employees||[],fareValue:d.fareValue!=null?d.fareValue:0}}catch(e){return{employees:[],fareValue:0}}}
+function save(){localStorage.setItem('du-data',JSON.stringify({employees:S.employees.map(function(e){return{name:e.name,absences:e.absences}}),fareValue:S.fareValue}))}
+
+var sv=load(),now=new Date();
+var S={
+  cityId:"porto-alegre",
+  startDate:now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-01',
+  endDate:now.getFullYear()+'-12-31',
+  cH:{},rH:{},
+  fareValue:sv.fareValue,
+  employees:sv.employees.length?sv.employees:[{name:'',absences:0}]
+};
+
+function gS(){return new Date(S.startDate+'T00:00:00')}
+function gE(){return new Date(S.endDate+'T00:00:00')}
+function allOff(){var s=gS(),e=gE(),a={};for(var y=s.getFullYear();y<=e.getFullYear();y++)Object.assign(a,getH(S.cityId,y));return a}
+function isH(k,o){if(S.rH[k])return false;return!!(o[k]||S.cH[k])}
+function hI(k,o){if(S.rH[k])return null;if(o[k])return o[k];if(S.cH[k])return{name:"Feriado manual",type:"custom"};return null}
+
+function calc(o){
+  var s=gS(),e=gE();if(s>e)return{t:0,pm:{}};
+  var t=0,pm={},d=new Date(s);
+  while(d<=e){var k=dk(d),w=d.getDay(),mk=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+    if(!pm[mk])pm[mk]=0;if(w!==0&&w!==6&&!isH(k,o)){t++;pm[mk]++}d.setDate(d.getDate()+1)}
+  return{t:t,pm:pm}
+}
+
+var focusInfo=null;
+
+function render(){
+  var o=allOff(),r=calc(o),total=r.t,pm=r.pm,s=gS(),e=gE(),city=CITIES.find(function(c){return c.id===S.cityId});
+  var months=[];
+  if(s<=e){var d=new Date(s.getFullYear(),s.getMonth(),1),em=new Date(e.getFullYear(),e.getMonth(),1);while(d<=em){months.push({y:d.getFullYear(),m:d.getMonth()});d=new Date(d.getFullYear(),d.getMonth()+1,1)}}
+
+  var h='<div class="header"><h1>Dias Úteis</h1><p>Calculadora de dias úteis para cidades brasileiras</p></div>';
+  h+='<div class="controls"><div class="control-row">';
+  h+='<div class="field"><label>Cidade</label><select id="sc">';
+  CITIES.forEach(function(c){h+='<option value="'+c.id+'"'+(c.id===S.cityId?' selected':'')+'>'+c.name+' — '+c.uf+'</option>'});
+  h+='</select></div>';
+  h+='<div class="field"><label>Data início</label><input type="date" id="sd" value="'+S.startDate+'"></div>';
+  h+='<div class="field"><label>Data fim</label><input type="date" id="ed" value="'+S.endDate+'"></div>';
+  h+='<div class="field narrow"><label>Passagem (R$)</label><input type="number" id="fv" value="'+(S.fareValue||'')+'" placeholder="0,00" min="0" step="0.01" inputmode="decimal"></div>';
+  h+='</div></div>';
+
+  h+='<div class="result-badge"><div class="result-number">'+total+'</div><div class="result-label">dias úteis no período</div><div class="result-meta">'+(city?city.name:'')+' — '+fBR(s)+' a '+fBR(e)+'</div></div>';
+
+  if(months.length>1){
+    h+='<div class="month-summary">';
+    months.forEach(function(x){var mk=x.y+'-'+String(x.m+1).padStart(2,'0');h+='<div class="month-pill" onclick="smr('+x.y+','+x.m+')"><span class="month-pill-name">'+MN[x.m].substring(0,3)+'/'+x.y+'</span><span class="month-pill-count">'+(pm[mk]||0)+'</span></div>'});
+    h+='</div>'
+  }
+
+  // Employees
+  h+='<div class="emp-section"><div class="section-title"><span>Funcionários</span><button class="btn-i btn-add" onclick="addE()" title="Adicionar">+</button></div>';
+  h+='<div class="emp-scroll"><table class="emp-table"><thead><tr><th style="width:40%">Nome</th><th class="r" style="width:70px">Faltas</th><th class="r" style="width:70px">Dias</th><th class="r" style="width:120px">Vale-transporte</th><th style="width:40px"></th></tr></thead><tbody>';
+  var gt=0;
+  S.employees.forEach(function(emp,i){
+    var ab=Math.max(0,parseInt(emp.absences)||0),wd=Math.max(0,total-ab),vt=wd*2*(S.fareValue||0);gt+=vt;
+    h+='<tr><td><input type="text" id="en'+i+'" value="'+esc(emp.name)+'" placeholder="Nome do funcionário" data-i="'+i+'" data-f="name" onchange="ue(this)" onblur="ue(this)"></td>';
+    h+='<td class="r"><input type="number" id="ea'+i+'" value="'+(emp.absences||0)+'" min="0" style="width:70px;text-align:right" data-i="'+i+'" data-f="absences" onchange="ue(this)" onblur="ue(this)" inputmode="numeric"></td>';
+    h+='<td class="r"><span style="font-weight:800;font-size:14px">'+wd+'</span><div class="emp-det">'+total+' − '+ab+'</div></td>';
+    h+='<td class="r"><span class="emp-val">'+fM(vt)+'</span><div class="emp-det">'+wd+' × 2 × '+fM(S.fareValue||0)+'</div></td>';
+    h+='<td>'+(S.employees.length>1?'<button class="btn-i btn-rem" onclick="remE('+i+')">✕</button>':'')+'</td></tr>'
+  });
+  h+='</tbody></table></div>';
+  h+='<div class="emp-total"><span class="emp-total-l">Total VT</span><span class="emp-total-v">'+fM(gt)+'</span></div></div>';
+
+  // Legend
+  h+='<div class="legend">';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:var(--text)"></span>Dia útil</span>';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:var(--weekend)"></span>Fim de semana</span>';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:var(--national)"></span>Federal</span>';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:var(--state)"></span>Estadual</span>';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:var(--municipal)"></span>Municipal</span>';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:var(--custom)"></span>Manual</span>';
+  h+='<span class="legend-item"><span class="legend-dot" style="background:transparent;border:2px dashed var(--national)"></span>Removido</span>';
+  h+='</div><p class="legend-hint">Toque nos dias para adicionar/remover feriados · Toque no nome do mês para selecionar o período</p>';
+
+  // Calendar
+  h+='<div class="calendar-grid">';
+  months.forEach(function(x){
+    var y=x.y,m=x.m,dm=dim(y,m),fd=new Date(y,m,1).getDay(),fdM=fd===0?6:fd-1;
+    h+='<div class="month-card"><div class="month-title" onclick="smr('+y+','+m+')">'+MN[m]+' '+y+'</div>';
+    h+='<div class="weekday-row">';WD.forEach(function(w){h+='<div class="weekday-label">'+w+'</div>'});
+    h+='</div><div class="days-grid">';
+    for(var i=0;i<fdM;i++)h+='<div class="day-empty"></div>';
+    for(var dd=1;dd<=dm;dd++){
+      var dt=new Date(y,m,dd),k=dk(dt),w=dt.getDay(),isW=w===0||w===6,inR=dt>=s&&dt<=e;
+      var hi=hI(k,o),isRm=!!S.rH[k]&&!!o[k];
+      var cl='day';
+      if(!inR)cl+=' out-range';else if(isRm)cl+=' removed';else if(hi)cl+=' '+hi.type;else if(isW)cl+=' weekend';else cl+=' business';
+      if(inR&&!isW)cl+=' clickable';
+      var tt=isRm?(o[k].name+' (removido)'):(hi?hi.name:'');
+      h+='<div class="'+cl+'"'+(tt?' title="'+esc(tt)+'"':'')+(inR&&!isW?' onclick="dc(\''+k+'\')"':'')+'>'+dd+'</div>'
+    }
+    h+='</div></div>'
+  });
+  h+='</div>';
+
+  document.getElementById('app').innerHTML=h;
+
+  document.getElementById('sc').addEventListener('change',function(e){S.cityId=e.target.value;S.cH={};S.rH={};render()});
+  document.getElementById('sd').addEventListener('change',function(e){S.startDate=e.target.value;render()});
+  document.getElementById('ed').addEventListener('change',function(e){S.endDate=e.target.value;render()});
+  document.getElementById('fv').addEventListener('change',function(e){S.fareValue=parseFloat(e.target.value)||0;save();render()});
+
+  if(focusInfo){
+    var el=document.getElementById(focusInfo.id);
+    if(el){el.focus();if(focusInfo.pos!=null&&el.type==='text')try{el.setSelectionRange(focusInfo.pos,focusInfo.pos)}catch(e){}}
+    focusInfo=null
+  }
+}
+
+function dc(k){var o=allOff();if(o[k]){if(S.rH[k])delete S.rH[k];else S.rH[k]=true}else{if(S.cH[k])delete S.cH[k];else S.cH[k]=true}render()}
+
+function smr(y,m){
+  S.startDate=y+'-'+String(m+1).padStart(2,'0')+'-01';
+  var ld=dim(y,m);S.endDate=y+'-'+String(m+1).padStart(2,'0')+'-'+String(ld).padStart(2,'0');
+  render()
+}
+
+function ue(el){
+  var i=parseInt(el.dataset.i),f=el.dataset.f;
+  if(f==='name')S.employees[i].name=el.value;
+  else S.employees[i].absences=parseInt(el.value)||0;
+  focusInfo={id:el.id,pos:f==='name'?el.selectionStart:null};
+  save();render()
+}
+
+function addE(){
+  S.employees.push({name:'',absences:0});save();render();
+  setTimeout(function(){var el=document.getElementById('en'+(S.employees.length-1));if(el)el.focus()},20)
+}
+
+function remE(i){
+  if(S.employees.length<=1)return;
+  S.employees.splice(i,1);save();render()
+}
+
+render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+</script>
+</body>
+</html>
