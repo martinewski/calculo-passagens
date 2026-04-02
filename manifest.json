@@ -1,8 +1,8 @@
 {
-  "name": "Dias Úteis — Calculadora",
-  "short_name": "Dias Úteis",
-  "description": "Calculadora de dias úteis para cidades brasileiras",
-  "start_url": "/index.html",
+  "name": "Cálculo de Benefícios",
+  "short_name": "Benefícios",
+  "description": "Calculadora de dias úteis e benefícios para cidades brasileiras",
+  "start_url": "/calculo-passagens/index.html",
   "display": "standalone",
   "background_color": "#1a1a2e",
   "theme_color": "#1a1a2e",

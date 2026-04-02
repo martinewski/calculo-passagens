@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Dias Úteis">
+<meta name="apple-mobile-web-app-title" content="Benefícios">
 <meta name="theme-color" content="#1a1a2e">
-<title>Dias Úteis</title>
+<title>Cálculo de Benefícios</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -55,7 +55,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .result-label{font-size:15px;font-weight:600;margin-top:2px;opacity:.85}
 .result-meta{font-size:11px;margin-top:6px;opacity:.55}
 .month-summary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;justify-content:center}
-.month-pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:12px;cursor:pointer;transition:transform .1s}
+.month-pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:8px;padding:6px 10px;box-shadow:0 1px 4px rgba(0,0,0,.05);font-size:12px;cursor:pointer;transition:transform .1s;user-select:none}
 .month-pill:active{transform:scale(.95)}
 .month-pill-name{font-weight:600;color:var(--text2)}
 .month-pill-count{font-weight:800;color:var(--text);background:var(--pill-bg);border-radius:5px;padding:1px 7px;font-size:13px}
@@ -65,7 +65,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .legend-hint{text-align:center;font-size:10px;color:var(--text3);margin-bottom:16px;font-style:italic}
 .calendar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .month-card{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--shadow)}
-.month-title{font-weight:800;font-size:14px;margin-bottom:8px;color:var(--text);cursor:pointer;display:inline-block;padding:2px 8px;border-radius:6px;transition:background .15s}
+.month-title{font-weight:800;font-size:14px;margin-bottom:8px;color:var(--text);cursor:pointer;display:inline-block;padding:2px 8px;border-radius:6px;transition:background .15s;user-select:none}
 .month-title:hover{background:var(--pill-bg)}
 .month-title:active{transform:scale(.97)}
 .weekday-row,.days-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
@@ -110,14 +110,14 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <body>
 <div class="container" id="app"></div>
 <script>
-const CITIES=[{id:"porto-alegre",name:"Porto Alegre",uf:"RS"},{id:"aracaju",name:"Aracaju",uf:"SE"},{id:"belem",name:"Belém",uf:"PA"},{id:"belo-horizonte",name:"Belo Horizonte",uf:"MG"},{id:"boa-vista",name:"Boa Vista",uf:"RR"},{id:"brasilia",name:"Brasília",uf:"DF"},{id:"campo-grande",name:"Campo Grande",uf:"MS"},{id:"cuiaba",name:"Cuiabá",uf:"MT"},{id:"curitiba",name:"Curitiba",uf:"PR"},{id:"florianopolis",name:"Florianópolis",uf:"SC"},{id:"fortaleza",name:"Fortaleza",uf:"CE"},{id:"goiania",name:"Goiânia",uf:"GO"},{id:"joao-pessoa",name:"João Pessoa",uf:"PB"},{id:"macapa",name:"Macapá",uf:"AP"},{id:"maceio",name:"Maceió",uf:"AL"},{id:"manaus",name:"Manaus",uf:"AM"},{id:"natal",name:"Natal",uf:"RN"},{id:"palmas",name:"Palmas",uf:"TO"},{id:"recife",name:"Recife",uf:"PE"},{id:"rio-branco",name:"Rio Branco",uf:"AC"},{id:"rio-de-janeiro",name:"Rio de Janeiro",uf:"RJ"},{id:"salvador",name:"Salvador",uf:"BA"},{id:"sao-luis",name:"São Luís",uf:"MA"},{id:"sao-paulo",name:"São Paulo",uf:"SP"},{id:"teresina",name:"Teresina",uf:"PI"},{id:"vitoria",name:"Vitória",uf:"ES"}];
-const SH={AC:[["01-23","Dia do Evangélico"],["06-15","Aniv. do Acre"],["09-05","Dia da Amazônia"]],AL:[["06-24","São João"],["09-16","Emancipação AL"]],AM:[["09-05","Elevação AM"]],AP:[["03-19","São José"],["10-05","Criação AP"]],BA:[["07-02","Independência BA"]],CE:[["03-25","Abolição CE"]],DF:[["04-21","Fundação Brasília"]],ES:[],GO:[["10-24","Pedra Fundamental Goiânia"]],MA:[["07-28","Adesão MA"]],MG:[["04-21","Data Magna MG"]],MS:[["10-11","Criação MS"]],MT:[],PA:[["08-15","Adesão Grão-Pará"]],PB:[["08-05","Fundação PB"]],PE:[],PI:[["10-19","Dia do PI"]],PR:[["12-19","Emancipação PR"]],RJ:[["04-23","São Jorge"]],RN:[["10-03","Mártires Cunhaú"]],RO:[["01-04","Criação RO"]],RR:[["10-05","Criação RR"]],RS:[["09-20","Revolução Farroupilha"]],SC:[],SE:[["07-08","Emancipação SE"]],SP:[["07-09","Rev. Constitucionalista"]],TO:[["10-05","Criação TO"]]};
-const MH={"porto-alegre":[["02-02","N.Sra. dos Navegantes"],["10-10","Semana de POA"]],"aracaju":[["03-17","Aniv. Aracaju"]],"belem":[["01-12","Aniv. Belém"],["10-11","Círio de Nazaré"]],"belo-horizonte":[["12-08","N.Sra. Conceição"],["12-12","Aniv. BH"]],"boa-vista":[["06-09","Aniv. Boa Vista"]],"brasilia":[["04-21","Aniv. Brasília"]],"campo-grande":[["08-26","Aniv. Campo Grande"]],"cuiaba":[["04-08","Aniv. Cuiabá"]],"curitiba":[["03-29","Aniv. Curitiba"]],"florianopolis":[["03-23","Aniv. Florianópolis"]],"fortaleza":[["04-13","Aniv. Fortaleza"]],"goiania":[["10-24","Aniv. Goiânia"]],"joao-pessoa":[["08-05","Aniv. João Pessoa"]],"macapa":[["02-04","Aniv. Macapá"]],"maceio":[["12-05","Aniv. Maceió"]],"manaus":[["10-24","Aniv. Manaus"]],"natal":[["12-25","Aniv. Natal"]],"palmas":[["05-20","Aniv. Palmas"]],"recife":[["03-12","Aniv. Recife"]],"rio-branco":[["12-28","Aniv. Rio Branco"]],"rio-de-janeiro":[["01-20","São Sebastião"],["03-01","Aniv. Rio"]],"salvador":[["03-29","Aniv. Salvador"]],"sao-luis":[["09-08","Aniv. São Luís"]],"sao-paulo":[["01-25","Aniv. São Paulo"]],"teresina":[["08-16","Aniv. Teresina"]],"vitoria":[["09-08","Aniv. Vitória"]]};
-const MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const WD=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+var CITIES=[{id:"porto-alegre",name:"Porto Alegre",uf:"RS"},{id:"aracaju",name:"Aracaju",uf:"SE"},{id:"belem",name:"Belém",uf:"PA"},{id:"belo-horizonte",name:"Belo Horizonte",uf:"MG"},{id:"boa-vista",name:"Boa Vista",uf:"RR"},{id:"brasilia",name:"Brasília",uf:"DF"},{id:"campo-grande",name:"Campo Grande",uf:"MS"},{id:"cuiaba",name:"Cuiabá",uf:"MT"},{id:"curitiba",name:"Curitiba",uf:"PR"},{id:"florianopolis",name:"Florianópolis",uf:"SC"},{id:"fortaleza",name:"Fortaleza",uf:"CE"},{id:"goiania",name:"Goiânia",uf:"GO"},{id:"joao-pessoa",name:"João Pessoa",uf:"PB"},{id:"macapa",name:"Macapá",uf:"AP"},{id:"maceio",name:"Maceió",uf:"AL"},{id:"manaus",name:"Manaus",uf:"AM"},{id:"natal",name:"Natal",uf:"RN"},{id:"palmas",name:"Palmas",uf:"TO"},{id:"recife",name:"Recife",uf:"PE"},{id:"rio-branco",name:"Rio Branco",uf:"AC"},{id:"rio-de-janeiro",name:"Rio de Janeiro",uf:"RJ"},{id:"salvador",name:"Salvador",uf:"BA"},{id:"sao-luis",name:"São Luís",uf:"MA"},{id:"sao-paulo",name:"São Paulo",uf:"SP"},{id:"teresina",name:"Teresina",uf:"PI"},{id:"vitoria",name:"Vitória",uf:"ES"}];
+var SH={AC:[["01-23","Dia do Evangélico"],["06-15","Aniv. do Acre"],["09-05","Dia da Amazônia"]],AL:[["06-24","São João"],["09-16","Emancipação AL"]],AM:[["09-05","Elevação AM"]],AP:[["03-19","São José"],["10-05","Criação AP"]],BA:[["07-02","Independência BA"]],CE:[["03-25","Abolição CE"]],DF:[["04-21","Fundação Brasília"]],ES:[],GO:[["10-24","Pedra Fundamental Goiânia"]],MA:[["07-28","Adesão MA"]],MG:[["04-21","Data Magna MG"]],MS:[["10-11","Criação MS"]],MT:[],PA:[["08-15","Adesão Grão-Pará"]],PB:[["08-05","Fundação PB"]],PE:[],PI:[["10-19","Dia do PI"]],PR:[["12-19","Emancipação PR"]],RJ:[["04-23","São Jorge"]],RN:[["10-03","Mártires Cunhaú"]],RO:[["01-04","Criação RO"]],RR:[["10-05","Criação RR"]],RS:[["09-20","Revolução Farroupilha"]],SC:[],SE:[["07-08","Emancipação SE"]],SP:[["07-09","Rev. Constitucionalista"]],TO:[["10-05","Criação TO"]]};
+var MH={"porto-alegre":[["02-02","N.Sra. dos Navegantes"],["10-10","Semana de POA"]],"aracaju":[["03-17","Aniv. Aracaju"]],"belem":[["01-12","Aniv. Belém"],["10-11","Círio de Nazaré"]],"belo-horizonte":[["12-08","N.Sra. Conceição"],["12-12","Aniv. BH"]],"boa-vista":[["06-09","Aniv. Boa Vista"]],"brasilia":[["04-21","Aniv. Brasília"]],"campo-grande":[["08-26","Aniv. Campo Grande"]],"cuiaba":[["04-08","Aniv. Cuiabá"]],"curitiba":[["03-29","Aniv. Curitiba"]],"florianopolis":[["03-23","Aniv. Florianópolis"]],"fortaleza":[["04-13","Aniv. Fortaleza"]],"goiania":[["10-24","Aniv. Goiânia"]],"joao-pessoa":[["08-05","Aniv. João Pessoa"]],"macapa":[["02-04","Aniv. Macapá"]],"maceio":[["12-05","Aniv. Maceió"]],"manaus":[["10-24","Aniv. Manaus"]],"natal":[["12-25","Aniv. Natal"]],"palmas":[["05-20","Aniv. Palmas"]],"recife":[["03-12","Aniv. Recife"]],"rio-branco":[["12-28","Aniv. Rio Branco"]],"rio-de-janeiro":[["01-20","São Sebastião"],["03-01","Aniv. Rio"]],"salvador":[["03-29","Aniv. Salvador"]],"sao-luis":[["09-08","Aniv. São Luís"]],"sao-paulo":[["01-25","Aniv. São Paulo"]],"teresina":[["08-16","Aniv. Teresina"]],"vitoria":[["09-08","Aniv. Vitória"]]};
+var MN=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+var WD=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
 
-function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
-function addD(d,n){const r=new Date(d);r.setDate(r.getDate()+n);return r}
+function easter(y){var a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da)}
+function addD(d,n){var r=new Date(d);r.setDate(r.getDate()+n);return r}
 function dk(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dim(y,m){return new Date(y,m+1,0).getDate()}
 function fBR(d){return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
@@ -133,8 +133,8 @@ function getH(cid,yr){
   return h
 }
 
-function load(){try{var d=JSON.parse(localStorage.getItem('du-data')||'{}');return{employees:d.employees||[],fareValue:d.fareValue!=null?d.fareValue:0}}catch(e){return{employees:[],fareValue:0}}}
-function save(){localStorage.setItem('du-data',JSON.stringify({employees:S.employees.map(function(e){return{name:e.name,absences:e.absences}}),fareValue:S.fareValue}))}
+function load(){try{var d=JSON.parse(localStorage.getItem('cb-data')||'{}');return{employees:d.employees||[],fareValue:d.fareValue!=null?d.fareValue:0,fareMultiplier:d.fareMultiplier!=null?d.fareMultiplier:2}}catch(e){return{employees:[],fareValue:0,fareMultiplier:2}}}
+function save(){localStorage.setItem('cb-data',JSON.stringify({employees:S.employees.map(function(e){return{name:e.name,absences:e.absences}}),fareValue:S.fareValue,fareMultiplier:S.fareMultiplier}))}
 
 var sv=load(),now=new Date();
 var S={
@@ -143,7 +143,9 @@ var S={
   endDate:now.getFullYear()+'-12-31',
   cH:{},rH:{},
   fareValue:sv.fareValue,
-  employees:sv.employees.length?sv.employees:[{name:'',absences:0}]
+  fareMultiplier:sv.fareMultiplier,
+  employees:sv.employees.length?sv.employees:[{name:'',absences:0}],
+  total:0
 };
 
 function gS(){return new Date(S.startDate+'T00:00:00')}
@@ -160,24 +162,44 @@ function calc(o){
   return{t:t,pm:pm}
 }
 
-var focusInfo=null;
+// ─── KEY FIX: Update employee calculated values WITHOUT re-rendering the DOM ───
+function updateEmpCalcs(){
+  var gt=0,mult=S.fareMultiplier||1;
+  S.employees.forEach(function(emp,i){
+    var ab=Math.max(0,parseInt(emp.absences)||0);
+    var wd=Math.max(0,S.total-ab);
+    var vt=wd*mult*(S.fareValue||0);
+    gt+=vt;
+    var daysEl=document.getElementById('ed_'+i);
+    var vtEl=document.getElementById('ev_'+i);
+    var detDEl=document.getElementById('edd_'+i);
+    var detVEl=document.getElementById('evd_'+i);
+    if(daysEl)daysEl.textContent=wd;
+    if(vtEl)vtEl.textContent=fM(vt);
+    if(detDEl)detDEl.textContent=S.total+' − '+ab;
+    if(detVEl)detVEl.textContent=wd+' × '+mult+' × '+fM(S.fareValue||0);
+  });
+  var gtEl=document.getElementById('emp-gt');
+  if(gtEl)gtEl.textContent=fM(gt);
+}
 
 function render(){
-  var o=allOff(),r=calc(o),total=r.t,pm=r.pm,s=gS(),e=gE(),city=CITIES.find(function(c){return c.id===S.cityId});
+  var o=allOff(),r=calc(o);S.total=r.t;var pm=r.pm,s=gS(),e=gE(),city=CITIES.find(function(c){return c.id===S.cityId});
   var months=[];
   if(s<=e){var d=new Date(s.getFullYear(),s.getMonth(),1),em=new Date(e.getFullYear(),e.getMonth(),1);while(d<=em){months.push({y:d.getFullYear(),m:d.getMonth()});d=new Date(d.getFullYear(),d.getMonth()+1,1)}}
 
-  var h='<div class="header"><h1>Dias Úteis</h1><p>Calculadora de dias úteis para cidades brasileiras</p></div>';
+  var h='<div class="header"><h1>Cálculo de Benefícios</h1><p>Dias úteis e vale-transporte para cidades brasileiras</p></div>';
   h+='<div class="controls"><div class="control-row">';
   h+='<div class="field"><label>Cidade</label><select id="sc">';
   CITIES.forEach(function(c){h+='<option value="'+c.id+'"'+(c.id===S.cityId?' selected':'')+'>'+c.name+' — '+c.uf+'</option>'});
   h+='</select></div>';
   h+='<div class="field"><label>Data início</label><input type="date" id="sd" value="'+S.startDate+'"></div>';
   h+='<div class="field"><label>Data fim</label><input type="date" id="ed" value="'+S.endDate+'"></div>';
-  h+='<div class="field narrow"><label>Passagem (R$)</label><input type="number" id="fv" value="'+(S.fareValue||'')+'" placeholder="0,00" min="0" step="0.01" inputmode="decimal"></div>';
+  h+='<div class="field narrow"><label>Benefício/dia (R$)</label><input type="number" id="fv" value="'+(S.fareValue||'')+'" placeholder="0,00" min="0" step="0.01" inputmode="decimal"></div>';
+  h+='<div class="field narrow"><label>Vezes/dia</label><input type="number" id="fm" value="'+(S.fareMultiplier||1)+'" placeholder="2" min="1" step="1" inputmode="numeric"></div>';
   h+='</div></div>';
 
-  h+='<div class="result-badge"><div class="result-number">'+total+'</div><div class="result-label">dias úteis no período</div><div class="result-meta">'+(city?city.name:'')+' — '+fBR(s)+' a '+fBR(e)+'</div></div>';
+  h+='<div class="result-badge"><div class="result-number">'+S.total+'</div><div class="result-label">dias úteis no período</div><div class="result-meta">'+(city?city.name:'')+' — '+fBR(s)+' a '+fBR(e)+'</div></div>';
 
   if(months.length>1){
     h+='<div class="month-summary">';
@@ -185,20 +207,20 @@ function render(){
     h+='</div>'
   }
 
-  // Employees
-  h+='<div class="emp-section"><div class="section-title"><span>Funcionários</span><button class="btn-i btn-add" onclick="addE()" title="Adicionar">+</button></div>';
-  h+='<div class="emp-scroll"><table class="emp-table"><thead><tr><th style="width:40%">Nome</th><th class="r" style="width:70px">Faltas</th><th class="r" style="width:70px">Dias</th><th class="r" style="width:120px">Vale-transporte</th><th style="width:40px"></th></tr></thead><tbody>';
-  var gt=0;
+  // Employees — inputs use oninput for live name tracking, onchange for save
+  h+='<div class="emp-section"><div class="section-title"><span>Funcionários</span><button class="btn-i btn-add" onclick="addE()" title="Adicionar funcionário">+</button></div>';
+  h+='<div class="emp-scroll"><table class="emp-table"><thead><tr><th style="width:40%">Nome</th><th class="r" style="width:70px">Faltas</th><th class="r" style="width:70px">Dias</th><th class="r" style="width:120px">Benefício</th><th style="width:40px"></th></tr></thead><tbody>';
+  var gt=0,mult=S.fareMultiplier||1;
   S.employees.forEach(function(emp,i){
-    var ab=Math.max(0,parseInt(emp.absences)||0),wd=Math.max(0,total-ab),vt=wd*2*(S.fareValue||0);gt+=vt;
-    h+='<tr><td><input type="text" id="en'+i+'" value="'+esc(emp.name)+'" placeholder="Nome do funcionário" data-i="'+i+'" data-f="name" onchange="ue(this)" onblur="ue(this)"></td>';
-    h+='<td class="r"><input type="number" id="ea'+i+'" value="'+(emp.absences||0)+'" min="0" style="width:70px;text-align:right" data-i="'+i+'" data-f="absences" onchange="ue(this)" onblur="ue(this)" inputmode="numeric"></td>';
-    h+='<td class="r"><span style="font-weight:800;font-size:14px">'+wd+'</span><div class="emp-det">'+total+' − '+ab+'</div></td>';
-    h+='<td class="r"><span class="emp-val">'+fM(vt)+'</span><div class="emp-det">'+wd+' × 2 × '+fM(S.fareValue||0)+'</div></td>';
+    var ab=Math.max(0,parseInt(emp.absences)||0),wd=Math.max(0,S.total-ab),vt=wd*mult*(S.fareValue||0);gt+=vt;
+    h+='<tr><td><input type="text" value="'+esc(emp.name)+'" placeholder="Nome do funcionário" data-i="'+i+'" data-f="name"></td>';
+    h+='<td class="r"><input type="number" value="'+(emp.absences||0)+'" min="0" style="width:70px;text-align:right" data-i="'+i+'" data-f="absences" inputmode="numeric"></td>';
+    h+='<td class="r"><span id="ed_'+i+'" style="font-weight:800;font-size:14px">'+wd+'</span><div id="edd_'+i+'" class="emp-det">'+S.total+' − '+ab+'</div></td>';
+    h+='<td class="r"><span id="ev_'+i+'" class="emp-val">'+fM(vt)+'</span><div id="evd_'+i+'" class="emp-det">'+wd+' × '+mult+' × '+fM(S.fareValue||0)+'</div></td>';
     h+='<td>'+(S.employees.length>1?'<button class="btn-i btn-rem" onclick="remE('+i+')">✕</button>':'')+'</td></tr>'
   });
   h+='</tbody></table></div>';
-  h+='<div class="emp-total"><span class="emp-total-l">Total VT</span><span class="emp-total-v">'+fM(gt)+'</span></div></div>';
+  h+='<div class="emp-total"><span class="emp-total-l">Total benefícios</span><span id="emp-gt" class="emp-total-v">'+fM(gt)+'</span></div></div>';
 
   // Legend
   h+='<div class="legend">';
@@ -233,17 +255,39 @@ function render(){
   h+='</div>';
 
   document.getElementById('app').innerHTML=h;
+  bindControls();
+}
 
-  document.getElementById('sc').addEventListener('change',function(e){S.cityId=e.target.value;S.cH={};S.rH={};render()});
-  document.getElementById('sd').addEventListener('change',function(e){S.startDate=e.target.value;render()});
-  document.getElementById('ed').addEventListener('change',function(e){S.endDate=e.target.value;render()});
-  document.getElementById('fv').addEventListener('change',function(e){S.fareValue=parseFloat(e.target.value)||0;save();render()});
+function bindControls(){
+  document.getElementById('sc').addEventListener('change',function(ev){S.cityId=ev.target.value;S.cH={};S.rH={};render()});
+  document.getElementById('sd').addEventListener('change',function(ev){S.startDate=ev.target.value;render()});
+  document.getElementById('ed').addEventListener('change',function(ev){S.endDate=ev.target.value;render()});
+  document.getElementById('fv').addEventListener('change',function(ev){S.fareValue=parseFloat(ev.target.value)||0;save();updateEmpCalcs()});
+  document.getElementById('fm').addEventListener('change',function(ev){S.fareMultiplier=parseInt(ev.target.value)||1;save();updateEmpCalcs()});
 
-  if(focusInfo){
-    var el=document.getElementById(focusInfo.id);
-    if(el){el.focus();if(focusInfo.pos!=null&&el.type==='text')try{el.setSelectionRange(focusInfo.pos,focusInfo.pos)}catch(e){}}
-    focusInfo=null
-  }
+  // ─── FIX: Use event delegation on the table for employee inputs ───
+  // This avoids re-rendering the DOM when editing employee fields.
+  var table=document.querySelector('.emp-table');
+  if(!table)return;
+
+  table.addEventListener('input',function(ev){
+    var el=ev.target;if(!el.dataset||!el.dataset.i)return;
+    var i=parseInt(el.dataset.i),f=el.dataset.f;
+    if(f==='name'){
+      S.employees[i].name=el.value;
+    } else if(f==='absences'){
+      S.employees[i].absences=parseInt(el.value)||0;
+      updateEmpCalcs();
+    }
+  });
+
+  table.addEventListener('change',function(ev){
+    var el=ev.target;if(!el.dataset||!el.dataset.i)return;
+    var i=parseInt(el.dataset.i),f=el.dataset.f;
+    if(f==='name') S.employees[i].name=el.value;
+    else if(f==='absences') S.employees[i].absences=parseInt(el.value)||0;
+    save();
+  });
 }
 
 function dc(k){var o=allOff();if(o[k]){if(S.rH[k])delete S.rH[k];else S.rH[k]=true}else{if(S.cH[k])delete S.cH[k];else S.cH[k]=true}render()}
@@ -254,17 +298,12 @@ function smr(y,m){
   render()
 }
 
-function ue(el){
-  var i=parseInt(el.dataset.i),f=el.dataset.f;
-  if(f==='name')S.employees[i].name=el.value;
-  else S.employees[i].absences=parseInt(el.value)||0;
-  focusInfo={id:el.id,pos:f==='name'?el.selectionStart:null};
-  save();render()
-}
-
 function addE(){
   S.employees.push({name:'',absences:0});save();render();
-  setTimeout(function(){var el=document.getElementById('en'+(S.employees.length-1));if(el)el.focus()},20)
+  setTimeout(function(){
+    var inputs=document.querySelectorAll('.emp-table input[data-f="name"]');
+    if(inputs.length)inputs[inputs.length-1].focus()
+  },50)
 }
 
 function remE(i){
@@ -273,7 +312,7 @@ function remE(i){
 }
 
 render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
 </html>
